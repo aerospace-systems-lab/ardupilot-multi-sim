@@ -1,0 +1,3 @@
+#Only the app folder is needed to build the image
+*
+!app

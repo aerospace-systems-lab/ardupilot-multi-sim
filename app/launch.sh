@@ -40,9 +40,5 @@ then
   SITL_OPTS='--model=quad --defaults=/home/pilot/app/copter.parm '
 fi
 
-#echo "LAUNCH.SH: /home/pilot/ardupilot/build/sitl/bin/$SITL_EXE --sysid=$SYSID --home=$STARTPOSE $SITL_OPTS"
-/home/pilot/ardupilot/build/sitl/bin/$SITL_EXE --sysid=$SYSID --home=$STARTPOSE $SITL_OPTS
+/home/pilot/bin/$SITL_EXE --sysid=$SYSID --home=$STARTPOSE $SITL_OPTS
 
-#ls /home/pilot/ardupilot/Tools/autotest
-#echo python3 /home/pilot/ardupilot/Tools/autotest/$SITL_EXE $SITL_OPTS
-#python3 /home/pilot/ardupilot/Tools/autotest/$SITL_EXE $SITL_OPTS
