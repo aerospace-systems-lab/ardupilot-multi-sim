@@ -37,11 +37,9 @@ Then run a multi-agent simulation using:
 
 ```docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0```
 
-or 
+This keeps running in the window and shows the logs. Press `Ctrl+C` to stop all of the vehicles.
 
-```docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0 --detach```
-
-The ```copter=5``` type arguments indicates the number of agents of various types. The system will reliably work up to ~18 agents (total across all frame types). If you only want a particular type, the others must be scaled to zero i.e. for no planes ```--scale plane=0```. The ```--detach``` option runs everything in the background.
+The ```copter=5``` type arguments indicates the number of agents of various types. The system will reliably work up to ~18 agents (total across all frame types). If you only want a particular type, the others must be scaled to zero i.e. for no planes ```--scale plane=0```. To run everything in the background instead, add ```--detach``` to the end.
 
 ### Choosing a start site
 
@@ -84,13 +82,19 @@ All of the individual MAVLink streams are combined into a single IP based stream
 
 This allows a GCS application (such as MissionPlanner) to connect in parallel to an experimental control script (such as pymavlink, MAVSDK, etc). 
 
-Here is ax example of Mission Planner connected to 18 agents using ```tcpc:127.0.0.1:14555```.
+Here is an example of Mission Planner connected to 18 agents (6 copters, 6 planes and 6 quadplanes) at Hough End:
 
-![Mission planner startup screenshot](mission_planner_start2.png)
+![Mission Planner showing 18 vehicles in a hexagonal pattern at Hough End](mission_planner_18_sitl.png)
+
+To recreate it in PowerShell:
+
+```$env:SITE="hough_end"; docker compose -f docker-compose.gateway.yml up --scale copter=6 --scale plane=6 --scale quadp=6 --scale rover=0 --scale boat=0 --scale sub=0```
+
+Wait about a minute, then in Mission Planner select TCP, click Connect, and enter `127.0.0.1` and port `14555`.
 
 Don't forget to first ARM the vehicle, then issue a TAKEOFF command before the automatic disarm timeout (~10 seconds). You can fly the drones around by hand, using Guided mode. Use the drop-down box at the top right to choose which drone you're talking to. 
 
-The Docker containers (i.e. each SITL of the drone swarm) should be terminated using (assuming the --detach option was used in the startup):
+The Docker containers (i.e. each SITL of the drone swarm) are stopped with `Ctrl+C`, or by closing them down with the command below if `--detach` was used. The command also removes the stopped containers, so it is worth running after `Ctrl+C` too:
 
 ```docker compose -f .\docker-compose.gateway.yml down```
 
@@ -143,7 +147,7 @@ The default command of the container runs a [launch script] which employs enviro
 * SITE : a start site name from ```app/sites.txt```, or a custom centre as lat,lon,alt,heading : default is ```hough_end```
 * SPACING : distance between vehicles in metres : default is 5
 * SITL_EXE : the executable filename from Ardupilot's ```/build/sitl/bin``` folder : default is ```arducopter```
-* SITL_OPTS : options for SITL besides ```--home``` and ```-sysid```: default is ```--model=quad --defaults=/home/pilot/ardupilot/Tools/autotest/default_params/copter.parm```
+* SITL_OPTS : options for SITL besides ```--home``` and ```-sysid```: default is ```--model=quad --defaults=/home/pilot/app/copter.parm```
 
 NOTE: The copter.parm, plane.parm, and quadplane.parm vehicle configuration settings are local copies of the default ones. This means you can make edits to the parameters to suit your own setup and they are not lost each time you compile the docker image. For example setting cruise airspeeds or maximum roll/pich angles.
 
