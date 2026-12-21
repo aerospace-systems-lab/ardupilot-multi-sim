@@ -132,7 +132,7 @@ The MAVLink ports are open to your local network and have no password, so other 
 
 ## Updates
 
-* All uses of MAVProxy have been removed and replaced with [mavp2p](https://github.com/aler9/mavp2p).
+* All uses of MAVProxy have been removed and replaced with [mavp2p](https://github.com/bluenviron/mavp2p).
 * The multi-layer MAVLink message routing has been simplified to use a single gateway router connected directly to the container SITL instances. This significantly reduced CPU load and reduced unnessesary message routing.
 * The SITL is no longer staretd as a background service to prevent orphaned SITL instances.
 * Automatic starting locations now at Fenswood Farm in Bristol (defunct now)
@@ -171,7 +171,7 @@ NOTE: The copter.parm, plane.parm, and quadplane.parm vehicle configuration sett
 
 This simulator exists thanks to [Arthur Richards](https://github.com/arthurrichards77), who created the original [ardupilot_sitl_docker](https://github.com/arthurrichards77/ardupilot_sitl_docker) at the University of Bristol. The core idea of running each vehicle in its own container and scaling up with Docker Compose is Arthur's, and the original commits are kept in this repository's history. Thank you, Arthur!
 
-It also relies on [ArduPilot](https://github.com/ArduPilot/ardupilot) and [mavp2p](https://github.com/aler9/mavp2p).
+It also relies on [ArduPilot](https://github.com/ArduPilot/ardupilot) and [mavp2p](https://github.com/bluenviron/mavp2p).
 
 ## License
 

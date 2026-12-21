@@ -11,8 +11,8 @@ RUN pip3 install empy==3.3.4 future lxml pexpect
 WORKDIR /home/pilot
 
 #Get mavp2p, which routes the MAVLink streams
-RUN wget https://github.com/aler9/mavp2p/releases/download/v0.6.5/mavp2p_v0.6.5_linux_amd64.tar.gz
-RUN tar -xvzf mavp2p_v0.6.5_linux_amd64.tar.gz
+RUN wget https://github.com/bluenviron/mavp2p/releases/download/v1.3.4/mavp2p_v1.3.4_linux_amd64.tar.gz
+RUN tar -xvzf mavp2p_v1.3.4_linux_amd64.tar.gz
 
 #Get the Ardupilot repo (see the README for how to use a fixed version)
 RUN git clone --recursive --depth 1 https://github.com/ArduPilot/ardupilot.git
