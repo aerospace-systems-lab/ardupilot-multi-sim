@@ -6,18 +6,18 @@ echo "Launching SITL..."
 
 o="../ips/sitl_ip.txt"
 #ip a
+#Always write this container's IP to the shared file, so the gateway connects to it
+#(also when SYSID is set). Use a lock so containers starting together don't clash.
+SYS_IP=$(ip a | grep -E -o -m 1 "172.[0-9]{1,3}.0.[0-9]{1,3}")
+echo "=+=+=+=+=+=+=+=+=+=+=+="
+echo "Writing IP $SYS_IP to file..."
+flock $o echo $SYS_IP >> $o
+echo "=+=+=+=+=+=+=+=+=+=+=+="
+
 if [ -z "$SYSID" ]
 then
   echo "LAUNCH.SH: taking SYSID from IP address"
-  SYSID=$(ip a | grep -E -o -m 1 "172.[0-9]{1,3}.0.[0-9]{1,3}" | grep -o -m 1 [0123456789]*$)
-  #Need to ensure the IPs are all written to file without conflict, hence use a lock to ensure sequential write
-  #sleep $SYSID
-  echo "=+=+=+=+=+=+=+=+=+=+=+="
-  echo "Writing IP $SYSID to file..."
-  SYS_IP=$(ip a | grep -E -o -m 1 "172.[0-9]{1,3}.0.[0-9]{1,3}")
-  echo $SYS_IP
-  flock $o echo $(ip a | grep -E -o -m 1 "172.[0-9]{1,3}.0.[0-9]{1,3}" ) >> $o
-  echo "=+=+=+=+=+=+=+=+=+=+=+="
+  SYSID=${SYS_IP##*.}
 fi
 #SYSID=4
 echo "LAUNCH.SH: System ID will be $SYSID"

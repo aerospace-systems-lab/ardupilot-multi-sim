@@ -10,7 +10,9 @@ sleep 5
 #writes its IP to a central file. It is echoed to terminal here.
 #The compose file sets up this directory as shared between all containers (drones)
 o="../ips/sitl_ip.txt"
-cat $o
+#A restarted vehicle adds its IP again, so remove duplicates (keeping the order)
+ips=$(awk 'NF && !seen[$0]++' $o)
+echo "$ips"
 
 #Make a command string with the IPs
 #Each container IP is pre- and post-fixed with the mavp2p commands.
@@ -23,10 +25,10 @@ pre="tcpc:"
 post=":5760 "
 out="tcps:0.0.0.0:14554 tcps:0.0.0.0:14555"
 
-while read -r p
+for p in $ips
 do
   cmd=$cmd$pre"$p"$post
-done < $o
+done
 cmd=$cmd$out
 
 #Run the mavp2p service
