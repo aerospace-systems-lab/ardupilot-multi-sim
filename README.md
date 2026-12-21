@@ -8,7 +8,7 @@ Built on the original [ardupilot_sitl_docker](https://github.com/arthurrichards7
 
 [WORK IN PROGRESS] This has now been expanded to include surface rovers, surface boats, and submarines (ROVs).
 
-## Prerequisites/Installs Needed (last tested 02/11/2025)
+## Prerequisites/Installs Needed
 0) This will need a good amount of free storage space. Some of the apps below will consume multiple gigabytes of space.
 1) Download and install [Docker Desktop](https://www.docker.com/).
    - This repository has all been developed and tested in the Windows AMD64 version, but there is no reason it shouldn't be portable in other OS/chipsets (that's the point of Docker).
@@ -82,7 +82,6 @@ There is a small delay between the compose command and the vehicles being 'ready
 All of the individual MAVLink streams are combined into a single IP based stream using mavp2p. There are streams available on the host system via the local host (0.0.0.0 in Linux, 127.0.0.1 Windows)
 * tcps:0.0.0.0:14554
 * tcps:0.0.0.0:14555
-* udps:0.0.0.0:14556
 
 This allows a GCS application (such as MissionPlanner) to connect in parallel to an experimental control script (such as pymavlink, MAVSDK, etc). 
 
@@ -124,7 +123,9 @@ Depending on your administrative privileges, some of the PowerShell scripts migh
 If running multiple instances, and the system is slow, you might not have enough CPU performance. Check Task Manager.
 
 ### The build fails, or vehicles behave differently after a rebuild
-Each fresh build downloads the latest ArduPilot development code, which occasionally breaks or changes. To use a fixed version, pick a tag from the [ArduPilot tags page](https://github.com/ArduPilot/ardupilot/tags) and add it to the `git clone` line in the `Dockerfile`, e.g. `git clone --branch <tag> ...`, then rebuild.
+The ArduPilot version is deliberately not fixed. Each fresh build downloads the latest development code, which occasionally breaks or changes, so two builds made on different days may behave differently. If a build works well, keep that image until you need to update. After a rebuild, also check that the [vehicle parameters](#keeping-the-vehicle-parameters-up-to-date) are still up to date.
+
+To use a fixed version instead, pick a tag from the [ArduPilot tags page](https://github.com/ArduPilot/ardupilot/tags) and add it to the `git clone` line in the `Dockerfile`, e.g. `git clone --branch <tag> ...`, then rebuild.
 
 ### Keeping the vehicle parameters up to date
 The `.parm` files in the `app` folder are copies of ArduPilot's own simulator defaults. ArduPilot sometimes changes or renames parameters, and any names it no longer recognises are ignored, so your settings can stop working without an obvious error. Each fresh build uses the latest ArduPilot code, so check these files from time to time, especially if a vehicle flies differently after a rebuild.
