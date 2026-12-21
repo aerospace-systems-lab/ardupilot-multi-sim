@@ -39,7 +39,7 @@ Then run a multi-agent simulation using:
 
 This keeps running in the window and shows the logs. Press `Ctrl+C` to stop all of the vehicles.
 
-The ```copter=5``` type arguments indicates the number of agents of various types. The system will reliably work up to ~18 agents (total across all frame types). If you only want a particular type, the others must be scaled to zero i.e. for no planes ```--scale plane=0```. To run everything in the background instead, add ```--detach``` to the end.
+The ```copter=5``` type arguments indicates the number of agents of various types. How many vehicles you can run depends on your computer and the update rate (see [Performance and vehicle limits](#performance-and-vehicle-limits)). If you only want a particular type, the others must be scaled to zero i.e. for no planes ```--scale plane=0```. To run everything in the background instead, add ```--detach``` to the end.
 
 ### Choosing a start site
 
@@ -70,8 +70,8 @@ To add a named site, add a line to `app/sites.txt` and rebuild the image.
 ### Update rate
 
 There are two similar Docker compose scripts. 
-* ```docker-compose.gateway.yml``` sets a 2Hz update rate from all agents. Best for larger swarms/groups (5+ agents)
-* ```docker-compose.gateway_fast.yml``` sets a 10Hz update rate. Best for smaller 'cooperative' groups (2-4 agents)
+* ```docker-compose.gateway.yml``` sets a 2Hz update rate from all agents. Best for larger swarms (more than about 20 vehicles)
+* ```docker-compose.gateway_fast.yml``` sets a 10Hz update rate. Best for smaller groups (up to about 20 vehicles)
 
 The update rate is the only difference, so the same options work with both. For example, 3 copters at the fast rate:
 
@@ -84,6 +84,30 @@ All of the individual MAVLink streams are combined into a single IP based stream
 * tcps:0.0.0.0:14555
 
 This allows a GCS application (such as MissionPlanner) to connect in parallel to an experimental control script (such as pymavlink, MAVSDK, etc). 
+
+### Performance and vehicle limits
+
+These results are from one computer, tested on 21/12/2026: an Intel Core i7-12700 (12 cores, 20 threads) with 128GB of memory, of which Docker could use 64GB, on Windows 11 with Docker Desktop. Most laptops are less powerful, so expect your limits to be lower. Each test used a mix of copters, planes and quadplanes.
+
+| Vehicles | Rate | Telemetry rate received | Messages per second (each port) | CPU used (threads of 20) | Gateway CPU (cores) | Result |
+|---|---|---|---|---|---|---|
+| 6 | 10Hz | 10Hz | 1,700 | 1 | 0.1 | Passed |
+| 20 | 10Hz | 10Hz | 5,600 | 7 | 1.5 | Passed |
+| 25 | 10Hz | 9.8-10Hz | 7,000 | 10 | 2.2 | Passed |
+| 30 | 10Hz | 9.9-10Hz | 8,400 | 11 | 3.3 | Passed, near the limit for 10Hz |
+| 30 | 2Hz | 1.9-2Hz | 1,800 | 9 | 0.7 | Passed |
+| 40 | 2Hz | 1.9-2.1Hz | 2,400 | 11 | 1.1 | Passed |
+| 50 | 2Hz | 1.8-2.1Hz | 3,000 | 13 | 2.3 | Passed |
+| 60 | 2Hz | 1.7-2.1Hz | 3,600 | 15 | 3.5 | Passed, at the limit of this computer (CPU at 99%) |
+
+In every test, all vehicles connected, both ports received every vehicle, and the simulation kept up with real time. Up to about 2% of messages were missing in the largest tests, partly because of the test tool itself.
+
+What this means for your computer:
+* **CPU is the limit, not memory.** Each vehicle uses about 8MB of memory, and the gateway about 13MB. Docker Desktop itself needs about 4GB.
+* **Allow roughly a quarter to a third of a CPU thread per vehicle** on a fast desktop. A laptop with 8 threads might manage around 15-20 vehicles at 2Hz, or fewer at 10Hz. Laptops also slow down when they get hot, so leave some headroom.
+* **The gateway's load grows faster than the number of vehicles.** It went from 0.1 cores with 6 vehicles to 3.3 cores with 30 at 10Hz. Using 2Hz cuts this by about five times, so switch to 2Hz first if a large group struggles.
+* Each vehicle sends about 250-300 MAVLink messages per second at 10Hz, and about 55-65 at 2Hz.
+* **Signs you have gone past your limit:** vehicles reporting lower telemetry rates than expected, vehicles dropping in and out in your ground station, or the computer becoming slow. Check Task Manager.
 
 ### Examples in Mission Planner
 
@@ -120,7 +144,7 @@ The system relies on all of the arduXXX telemetry streams being combined into a 
 Depending on your administrative privileges, some of the PowerShell scripts might need to be run as 'admin'.
 
 ### CPU power
-If running multiple instances, and the system is slow, you might not have enough CPU performance. Check Task Manager.
+If running multiple instances, and the system is slow, you might not have enough CPU performance. Check Task Manager, use fewer vehicles, or use the 2Hz compose file. See [Performance and vehicle limits](#performance-and-vehicle-limits) for tested numbers.
 
 ### The build fails, or vehicles behave differently after a rebuild
 The ArduPilot version is deliberately not fixed. Each fresh build downloads the latest development code, which occasionally breaks or changes, so two builds made on different days may behave differently. If a build works well, keep that image until you need to update. After a rebuild, also check that the [vehicle parameters](#keeping-the-vehicle-parameters-up-to-date) are still up to date.
