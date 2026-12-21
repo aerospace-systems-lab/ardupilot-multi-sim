@@ -45,7 +45,7 @@ The ```copter=5``` type arguments indicates the number of agents of various type
 
 ### Choosing a start site
 
-Set `SITE` to choose where the vehicles start. The default is `hough_end`.
+Set `SITE` to choose where the vehicles start. This is optional: if `SITE` is not set, `hough_end` is used.
 
 | SITE | Location | Centre |
 |---|---|---|
@@ -53,7 +53,7 @@ Set `SITE` to choose where the vehicles start. The default is `hough_end`.
 | `llanbedr` | Snowdonia Aerospace Centre apron | 52.817075, -4.125563 |
 | `oban` | Oban Airport | 56.461868, -5.402679 |
 
-PowerShell (the setting lasts until you close the window):
+PowerShell (the setting lasts until you close the window, or clear it with `Remove-Item Env:SITE`):
 
 ```$env:SITE="oban"; docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0```
 
@@ -62,8 +62,10 @@ Linux/macOS:
 ```SITE=oban docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0```
 
 Vehicles start on a hexagonal grid that spirals out from the centre, 5m apart. There are positions for 50 or more vehicles at every site (50 fit within 20m of the centre), although your CPU may limit how many run reliably. Two more options:
-* Set `SPACING` to change the distance between vehicles in metres, e.g. `$env:SPACING="10"`
+* Set `SPACING` to change the distance between vehicles in metres (5 if not set), e.g. `$env:SPACING="10"`
 * Set `SITE` to your own `lat,lon,alt,heading`, e.g. `$env:SITE="51.4234,-2.6713,47,0"`
+
+If a site name is not recognised, the vehicles stop at startup and their logs list the valid names.
 
 To add a named site, add a line to `app/sites.txt` and rebuild the image.
 
