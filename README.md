@@ -146,8 +146,10 @@ They last matched ArduPilot on 21/12/2026 (commit [`bcc7aaf`](https://github.com
 | File | Setting | Default | Reason |
 |---|---|---|---|
 | `quadplane.parm` | `Q_GUIDED_MODE 1` | 0 | In Guided mode, the quadplane hovers when it reaches the target instead of circling it. It may still fly there as a plane if the target is far away. |
+| `quadplane.parm` | `Q_RTL_MODE 1` | 0 | On RTL, the quadplane flies back as a plane, then switches to QRTL near home and lands vertically. By default it circles home and does not land. |
 | `quadplane.parm` | `WP_LOITER_RAD 100` | 60 | 100m is a more realistic minimum turn radius for most aircraft. |
 | `plane.parm` | `WP_LOITER_RAD 100` | 80 | As above. |
+| `plane.parm` | `RTL_CLIMB_MIN 20` | 0 | On RTL, the plane climbs 20m with its wings nearly level before turning for home, so it flies further away at first. It does this even if it is already above `RTL_ALTITUDE` (100m), then descends to that height and circles home. |
 
 If you use a fixed version of ArduPilot (see above), take the files from that same version instead of `master`.
 

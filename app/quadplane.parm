@@ -85,4 +85,5 @@ PTCH_RATE_FF 1.407055
 RLL_RATE_FF 0.552741
 # Local changes, not ArduPilot defaults (see the README)
 Q_GUIDED_MODE 1
+Q_RTL_MODE 1
 WP_LOITER_RAD 100
