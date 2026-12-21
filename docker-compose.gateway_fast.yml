@@ -70,6 +70,58 @@ services:
       interval: 5s
     volumes:
       - shared-content:/home/pilot/ips
+      
+  #Launch a rover (wheeled) SITL container
+  rover:
+    image: ardupilot-multi-sim
+    environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
+      - SITL_EXE=ardurover
+      - SITL_OPTS=--model rover --defaults=/home/pilot/app/rover.parm
+    depends_on:
+      erase:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "pgrep", "-x", "ardurover"]
+      interval: 5s
+    volumes:
+      - shared-content:/home/pilot/ips
+      
+  #Launch a rover (motorboat) SITL container
+  boat:
+    image: ardupilot-multi-sim
+    environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
+      - SITL_EXE=ardurover
+      - SITL_OPTS=--model motorboat --defaults=/home/pilot/app/motorboat.parm
+    depends_on:
+      erase:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "pgrep", "-x", "ardurover"]
+      interval: 5s
+    volumes:
+      - shared-content:/home/pilot/ips
+      
+  #Launch a sub (submarine) SITL container
+  sub:
+    image: ardupilot-multi-sim
+    environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
+      - SITL_EXE=ardusub
+      - SITL_OPTS=--model vectored_6dof --defaults=/home/pilot/app/sub.parm
+      #- SITL_OPTS=--model gazebo-bluerov2 --defaults=/home/pilot/app/sub.parm
+    depends_on:
+      erase:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "pgrep", "-x", "ardusub"]
+      interval: 5s
+    volumes:
+      - shared-content:/home/pilot/ips
    
 
   #Launch the gateway
@@ -86,6 +138,12 @@ services:
       quadp:
         condition: service_healthy
       plane:
+        condition: service_healthy
+      rover:
+        condition: service_healthy
+      boat:
+        condition: service_healthy
+      sub:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "pgrep", "-x", "mavp2p"]

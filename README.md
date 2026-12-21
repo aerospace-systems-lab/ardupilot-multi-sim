@@ -73,6 +73,10 @@ There are two similar Docker compose scripts.
 * ```docker-compose.gateway.yml``` sets a 2Hz update rate from all agents. Best for larger swarms/groups (5+ agents)
 * ```docker-compose.gateway_fast.yml``` sets a 10Hz update rate. Best for smaller 'cooperative' groups (2-4 agents)
 
+The update rate is the only difference, so the same options work with both. For example, 3 copters at the fast rate:
+
+```docker compose -f docker-compose.gateway_fast.yml up --scale copter=3 --scale plane=0 --scale quadp=0 --scale rover=0 --scale boat=0 --scale sub=0```
+
 There is a small delay between the compose command and the vehicles being 'ready-to-fly'. There are delays with the docker startup and also the ardupilot EFK/position estimates. Approximatly 1 minute is usually enough time before a 'takeoff' command can be sent.
 
 All of the individual MAVLink streams are combined into a single IP based stream using mavp2p. There are streams available on the host system via the local host (0.0.0.0 in Linux, 127.0.0.1 Windows)
