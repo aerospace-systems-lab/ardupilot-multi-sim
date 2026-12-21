@@ -80,10 +80,11 @@ The update rate is the only difference, so the same options work with both. For 
 There is a small delay between the compose command and the vehicles being 'ready-to-fly'. There are delays with the docker startup and also the ardupilot EFK/position estimates. Approximatly 1 minute is usually enough time before a 'takeoff' command can be sent.
 
 All of the individual MAVLink streams are combined into a single IP based stream using mavp2p. There are streams available on the host system via the local host (0.0.0.0 in Linux, 127.0.0.1 Windows)
+* tcps:0.0.0.0:14553
 * tcps:0.0.0.0:14554
 * tcps:0.0.0.0:14555
 
-This allows a GCS application (such as MissionPlanner) to connect in parallel to an experimental control script (such as pymavlink, MAVSDK, etc). 
+Every port carries all of the vehicles, so up to three programs can connect at the same time, one per port. For example, a GCS application (such as Mission Planner) and a fleet viewer can run in parallel with an experimental control script (such as pymavlink, MAVSDK, etc). 
 
 ### Performance and vehicle limits
 
@@ -100,12 +101,13 @@ These results are from one computer, tested on 21/12/2026: an Intel Core i7-1270
 | 50 | 2Hz | 1.8-2.1Hz | 3,000 | 13 | 2.3 | Passed |
 | 60 | 2Hz | 1.7-2.1Hz | 3,600 | 15 | 3.5 | Passed, at the limit of this computer (CPU at 99%) |
 
-In every test, all vehicles connected, both ports received every vehicle, and the simulation kept up with real time. Up to about 2% of messages were missing in the largest tests, partly because of the test tool itself.
+In every test, all vehicles connected, every connected port received every vehicle, and the simulation kept up with real time. Up to about 2% of messages were missing in the largest tests, partly because of the test tool itself.
 
 What this means for your computer:
 * **CPU is the limit, not memory.** Each vehicle uses about 8MB of memory, and the gateway about 13MB. Docker Desktop itself needs about 4GB.
 * **Allow roughly a quarter to a third of a CPU thread per vehicle** on a fast desktop. A laptop with 8 threads might manage around 15-20 vehicles at 2Hz, or fewer at 10Hz. Laptops also slow down when they get hot, so leave some headroom.
-* **The gateway's load grows faster than the number of vehicles.** It went from 0.1 cores with 6 vehicles to 3.3 cores with 30 at 10Hz. Using 2Hz cuts this by about five times, so switch to 2Hz first if a large group struggles.
+* **The gateway's load grows faster than the number of vehicles.** It went from 0.1 cores with 6 vehicles to 3.3 cores with 30 at 10Hz. Most of this work is passing messages between the vehicles themselves. Using 2Hz cuts it by about five times, so switch to 2Hz first if a large group struggles.
+* **Connecting more programs adds little load.** With 20 vehicles at 10Hz, the gateway used 1.41 cores with nothing connected, 1.46 with two programs and 1.61 with three, and every port still received every vehicle at about 10Hz.
 * Each vehicle sends about 250-300 MAVLink messages per second at 10Hz, and about 55-65 at 2Hz.
 * **Signs you have gone past your limit:** vehicles reporting lower telemetry rates than expected, vehicles dropping in and out in your ground station, or the computer becoming slow. Check Task Manager.
 

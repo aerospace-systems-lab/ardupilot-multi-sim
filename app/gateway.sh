@@ -18,12 +18,12 @@ echo "$ips"
 #Each container IP is pre- and post-fixed with the mavp2p commands.
 #The stream frequency (how often the 'drones' transmit telem.) is set
 #via the first command line argument.
-#The combined stream is externally accessible via tcp (14554, 14555)
+#The combined stream is externally accessible via tcp (14553, 14554, 14555)
 echo "STREAM RATE = $1"
 cmd="../mavp2p --hb-systemid=126 --streamreq-frequency=$1 "
 pre="tcpc:"
 post=":5760 "
-out="tcps:0.0.0.0:14554 tcps:0.0.0.0:14555"
+out="tcps:0.0.0.0:14553 tcps:0.0.0.0:14554 tcps:0.0.0.0:14555"
 
 for p in $ips
 do
