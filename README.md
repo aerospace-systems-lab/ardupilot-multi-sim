@@ -126,6 +126,22 @@ If running multiple instances, and the system is slow, you might not have enough
 ### The build fails, or vehicles behave differently after a rebuild
 Each fresh build downloads the latest ArduPilot development code, which occasionally breaks or changes. To use a fixed version, pick a tag from the [ArduPilot tags page](https://github.com/ArduPilot/ardupilot/tags) and add it to the `git clone` line in the `Dockerfile`, e.g. `git clone --branch <tag> ...`, then rebuild.
 
+### Keeping the vehicle parameters up to date
+The `.parm` files in the `app` folder are copies of ArduPilot's own simulator defaults. ArduPilot sometimes changes or renames parameters, and any names it no longer recognises are ignored, so your settings can stop working without an obvious error. Each fresh build uses the latest ArduPilot code, so check these files from time to time, especially if a vehicle flies differently after a rebuild.
+
+They last matched ArduPilot on 21/12/2026 (commit [`bcc7aaf`](https://github.com/ArduPilot/ardupilot/tree/bcc7aaf5cfd0d6fdeaaf50c4e1eaa977751269c2/Tools/autotest)). To update them, copy the contents of the latest versions below, add back any changes of your own, then rebuild the image:
+
+| File in `app` | ArduPilot version |
+|---|---|
+| `copter.parm` | [default_params/copter.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/copter.parm) |
+| `plane.parm` | [models/plane.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/models/plane.parm) |
+| `quadplane.parm` | [default_params/quadplane.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/quadplane.parm) |
+| `rover.parm` | [default_params/rover.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/rover.parm) |
+| `motorboat.parm` | [default_params/motorboat.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/motorboat.parm) |
+| `sub.parm` | [default_params/sub-6dof.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/sub-6dof.parm) |
+
+If you use a fixed version of ArduPilot (see above), take the files from that same version instead of `master`.
+
 ### Access from other computers
 The MAVLink ports are open to your local network and have no password, so other people on the network may be able to connect to and control the simulated vehicles. This is useful for running a GCS on another computer. To allow only your own computer, put `127.0.0.1:` in front of each port in the compose file, e.g. `"127.0.0.1:14555:14555/tcp"`.
 
@@ -161,7 +177,7 @@ The default command of the container runs a [launch script] which employs enviro
 * SITL_EXE : the executable filename from Ardupilot's ```/build/sitl/bin``` folder : default is ```arducopter```
 * SITL_OPTS : options for SITL besides ```--home``` and ```-sysid```: default is ```--model=quad --defaults=/home/pilot/app/copter.parm```
 
-NOTE: The copter.parm, plane.parm, and quadplane.parm vehicle configuration settings are local copies of the default ones. This means you can make edits to the parameters to suit your own setup and they are not lost each time you compile the docker image. For example setting cruise airspeeds or maximum roll/pich angles.
+NOTE: The `.parm` vehicle configuration files in the `app` folder are local copies of the default ones (see [Keeping the vehicle parameters up to date](#keeping-the-vehicle-parameters-up-to-date)). This means you can make edits to the parameters to suit your own setup and they are not lost each time you compile the docker image. For example setting cruise airspeeds or maximum roll/pich angles.
 
 ## Similar Work
 
