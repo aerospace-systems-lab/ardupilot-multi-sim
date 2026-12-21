@@ -2,6 +2,8 @@
 
 Docker image/container for multi-agent Ardupilot Software-in-the-Loop simulation. This one targets multi-vehicle simulation by exploiting the new (Oct 2020) capability in [Ardupilot](https://github.com/ArduPilot/ardupilot) to set the System ID via the command line. 
 
+Built on the original [ardupilot_sitl_docker](https://github.com/arthurrichards77/ardupilot_sitl_docker) by Arthur Richards (see [Acknowledgements](#acknowledgements)).
+
 [WORK IN PROGRESS] This has now been expanded to include surface rovers, surface boats, and submarines (ROVs).
 
 ## Prerequisites/Installs Needed (last tested 02/11/2025)
@@ -138,6 +140,12 @@ NOTE: The copter.parm, plane.parm, and quadplane.parm vehicle configuration sett
 ## Similar Work
 
 (https://hub.docker.com/r/edrdo/ardupilot-sitl-docker) was the inspiration for this work. See also (https://hub.docker.com/r/radarku/ardupilot-sitl) and many more found by searching on Docker hub.
+
+## Acknowledgements
+
+This simulator exists thanks to [Arthur Richards](https://github.com/arthurrichards77), who created the original [ardupilot_sitl_docker](https://github.com/arthurrichards77/ardupilot_sitl_docker) at the University of Bristol. The core idea of running each vehicle in its own container and scaling up with Docker Compose is Arthur's, and the original commits are kept in this repository's history. Thank you, Arthur!
+
+It also relies on [ArduPilot](https://github.com/ArduPilot/ardupilot) and [mavp2p](https://github.com/aler9/mavp2p).
 
 ## License
 
