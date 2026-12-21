@@ -2,6 +2,8 @@
 
 Docker image/container for multi-agent Ardupilot Software-in-the-Loop simulation. This one targets multi-vehicle simulation by exploiting the new (Oct 2020) capability in [Ardupilot](https://github.com/ArduPilot/ardupilot) to set the System ID via the command line. 
 
+Each vehicle runs the real ArduPilot autopilot code using its built-in [SITL (Software-in-the-Loop)](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html) simulator. ArduPilot's own physics models simulate the vehicle's motion and sensors, so no external simulator (such as Gazebo) or flight hardware is needed. Vehicles are simulated independently, so they do not physically interact or collide with each other.
+
 Built on the original [ardupilot_sitl_docker](https://github.com/arthurrichards77/ardupilot_sitl_docker) by Arthur Richards (see [Acknowledgements](#acknowledgements)).
 
 [WORK IN PROGRESS] This has now been expanded to include surface rovers, surface boats, and submarines (ROVs).
