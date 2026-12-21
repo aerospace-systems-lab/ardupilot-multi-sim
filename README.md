@@ -96,16 +96,22 @@ The Docker containers (i.e. each SITL of the drone swarm) should be terminated u
 
 ```docker container prune```
 
-## Potential Issues
+## Troubleshooting and tips
 
-###Ports and firewalls
+### Ports and firewalls
 The system relies on all of the arduXXX telemetry streams being combined into a single place. The ports used might be blocked by your firewall.
 
-###Admin permissions
+### Admin permissions
 Depending on your administrative privileges, some of the PowerShell scripts might need to be run as 'admin'.
 
-###CPU power
+### CPU power
 If running multiple instances, and the system is slow, you might not have enough CPU performance. Check Task Manager.
+
+### The build fails, or vehicles behave differently after a rebuild
+Each fresh build downloads the latest ArduPilot development code, which occasionally breaks or changes. To use a fixed version, pick a tag from the [ArduPilot tags page](https://github.com/ArduPilot/ardupilot/tags) and add it to the `git clone` line in the `Dockerfile`, e.g. `git clone --branch <tag> ...`, then rebuild.
+
+### Access from other computers
+The MAVLink ports are open to your local network and have no password, so other people on the network may be able to connect to and control the simulated vehicles. This is useful for running a GCS on another computer. To allow only your own computer, put `127.0.0.1:` in front of each port in the compose file, e.g. `"127.0.0.1:14555:14555/tcp"`.
 
 
 ## Updates

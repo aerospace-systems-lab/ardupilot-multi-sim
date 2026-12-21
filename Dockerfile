@@ -24,23 +24,19 @@ WORKDIR ardupilot
 
 #Install further dependencies for Ardupilot
 RUN pip3 install empy==3.3.4
-RUN pip3 install future lxml pymavlink MAVProxy pexpect
+RUN pip3 install future lxml pymavlink pexpect
 
 #Build arducopter (rotary), arduplane (fixed-wing/quadplane)
-#ardurover (wheeled, walker, surface-boat), ardusub (submarine/ROV),
-#and ardu'heli' (single-rotary)
+#ardurover (wheeled, walker, surface-boat) and ardusub (submarine/ROV)
 RUN ./waf configure --board sitl
 RUN ./waf copter
 RUN ./waf plane
 RUN ./waf rover
 RUN ./waf sub
-RUN ./waf heli
 
 #Install tools required for MAVLink routing
 RUN apt-get install -y iproute2
-RUN apt-get install -y nano
 RUN apt-get install -y dos2unix
-RUN apt-get install -y systemctl 
 
 #Move back to the parent directory.
 #Make a new folder and copy various startup/run scripts into it

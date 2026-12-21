@@ -139,6 +139,12 @@ services:
         condition: service_healthy
       plane:
         condition: service_healthy
+      rover:
+        condition: service_healthy
+      boat:
+        condition: service_healthy
+      sub:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "pgrep", "-x", "mavp2p"]
       interval: 5s
