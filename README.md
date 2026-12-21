@@ -16,13 +16,13 @@ Built on the original [ardupilot_sitl_docker](https://github.com/arthurrichards7
         - Docker might prompt and help handle this install on first launch (worked on Windows 11)
    - There is no need to make Docker accounts or sign up. It works without.
 2) Clone this repo using your favourite tool (e.g. [git](https://git-scm.com/)), or just click the "<> Code" button above and "Download ZIP" and extract.
-   - Recommended that its downloaded to a short file path. e.g. ```C:\GitRepos\ardupilot_sitl_docker\```
+   - Recommended that its downloaded to a short file path. e.g. ```C:\GitRepos\ardupilot-multi-sim\```
 3) Install [Mission Planner](https://ardupilot.org/planner/docs/mission-planner-installation.html)
 4) Start Docker Desktop. Check the system tray shows the Docker logo and the status is running.
 5) Navigate to the repository folder and open a Windows PowerShell in this directory.
    - Hold shift and right click in an empty space in the folder - there should be a "Open PowerShell window here" option in the context menu.
    - Else, use 'cd' commands
-   - The prompt should show something like ```PS C:\GitProjects\ardupilot_sitl_docker>```
+   - The prompt should show something like ```PS C:\GitProjects\ardupilot-multi-sim>```
 6) Run the commands below.
    - The first time ```build``` is run might take some time. It effectively downloads a small Linux OS, clones the Ardupilot repository, and compiles ArduCopter, ArduRover, ArduPlane etc...
 
@@ -31,7 +31,7 @@ Built on the original [ardupilot_sitl_docker](https://github.com/arthurrichards7
 
 Rather than pull from a docker hub, this simulation has been configured to run locally. After cloning the repo. First run the following command to build the Docker image:
 
- ```docker build -t ardupilot-sitl-docker .```
+ ```docker build -t ardupilot-multi-sim .```
  
 Then run a multi-agent simulation using:
 

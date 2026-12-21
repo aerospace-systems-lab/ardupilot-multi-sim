@@ -4,13 +4,13 @@ services:
   #2nd: the various SITL drones must have launched
   #3rd: the central gateway is started
   
-  #Build local images  with  "docker build -t ardupilot-sitl-docker ."
+  #Build local images  with  "docker build -t ardupilot-multi-sim ."
   #(don't forget to sync WSL clock with "sudo hwclock -s" in Ubuntu terminal)
 
 
   #Run the erase IP addresses script.
   erase:
-    image: ardupilot-sitl-docker
+    image: ardupilot-multi-sim
     container_name: erase
     entrypoint: /bin/sh
     command: -c "/home/pilot/app/clear_ips.sh"
@@ -20,7 +20,7 @@ services:
 
   #Launch a multicopter drone SITL container
   copter:
-    image: ardupilot-sitl-docker
+    image: ardupilot-multi-sim
     environment:
       - SITE=${SITE:-hough_end}
       - SPACING=${SPACING:-5}
@@ -39,7 +39,7 @@ services:
       
   #Launch a fixed-wing drone SITL container
   plane:
-    image: ardupilot-sitl-docker
+    image: ardupilot-multi-sim
     environment:
       - SITE=${SITE:-hough_end}
       - SPACING=${SPACING:-5}
@@ -56,7 +56,7 @@ services:
     
   #Launch a quadplane SITL container
   quadp:
-    image: ardupilot-sitl-docker
+    image: ardupilot-multi-sim
     environment:
       - SITE=${SITE:-hough_end}
       - SPACING=${SPACING:-5}
@@ -74,7 +74,7 @@ services:
 
   #Launch the gateway
   mavgw:
-    image: ardupilot-sitl-docker
+    image: ardupilot-multi-sim
     container_name: mavgw
     entrypoint: /bin/sh
     command: -c "/home/pilot/app/gateway.sh 10"
