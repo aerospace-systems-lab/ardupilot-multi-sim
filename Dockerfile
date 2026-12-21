@@ -51,8 +51,8 @@ WORKDIR app
 
 #Ensure the scripts have the correct line endings (useful if editing from Windows) 
 RUN dos2unix launch.sh
-RUN dos2unix starts_farm.txt
-RUN dos2unix starts_llanbedr.txt
+RUN dos2unix start_pose.sh
+RUN dos2unix sites.txt
 RUN dos2unix clear_ips.sh
 RUN dos2unix gateway.sh
 

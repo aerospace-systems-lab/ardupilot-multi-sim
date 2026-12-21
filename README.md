@@ -1,4 +1,4 @@
-# Ardupilot SITL Docker
+# ArduPilot Multi-Vehicle Simulator
 
 Docker image/container for multi-agent Ardupilot Software-in-the-Loop simulation. This one targets multi-vehicle simulation by exploiting the new (Oct 2020) capability in [Ardupilot](https://github.com/ArduPilot/ardupilot) to set the System ID via the command line. 
 
@@ -38,6 +38,32 @@ or
 ```docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0 --detach```
 
 The ```copter=5``` type arguments indicates the number of agents of various types. The system will reliably work up to ~18 agents (total across all frame types). If you only want a particular type, the others must be scaled to zero i.e. for no planes ```--scale plane=0```. The ```--detach``` option runs everything in the background.
+
+### Choosing a start site
+
+Set `SITE` to choose where the vehicles start. The default is `hough_end`.
+
+| SITE | Location | Centre |
+|---|---|---|
+| `hough_end` | Hough End playing fields, Manchester | 53.436225, -2.250170 |
+| `llanbedr` | Snowdonia Aerospace Centre apron | 52.817075, -4.125563 |
+| `oban` | Oban Airport | 56.461868, -5.402679 |
+
+PowerShell (the setting lasts until you close the window):
+
+```$env:SITE="oban"; docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0```
+
+Linux/macOS:
+
+```SITE=oban docker compose -f docker-compose.gateway.yml up --scale copter=5 --scale plane=5 --scale quadp=5 --scale rover=0 --scale boat=0 --scale sub=0```
+
+Vehicles start on a hexagonal grid that spirals out from the centre, 5m apart. There are positions for 50 or more vehicles at every site (50 fit within 20m of the centre), although your CPU may limit how many run reliably. Two more options:
+* Set `SPACING` to change the distance between vehicles in metres, e.g. `$env:SPACING="10"`
+* Set `SITE` to your own `lat,lon,alt,heading`, e.g. `$env:SITE="51.4234,-2.6713,47,0"`
+
+To add a named site, add a line to `app/sites.txt` and rebuild the image.
+
+### Update rate
 
 There are two similar Docker compose scripts. 
 * ```docker-compose.gateway.yml``` sets a 2Hz update rate from all agents. Best for larger swarms/groups (5+ agents)
@@ -87,11 +113,12 @@ If running multiple instances, and the system is slow, you might not have enough
 * Significantly reduced the startup time. No need for a 40s dealy now.
 * Rover, ROV (sub), and boat are options but work less smoothly with Mission Planner.
 * Start locations moved to Snowdonia Aerospace Center
+* Start sites can now be chosen at launch (Hough End, Llanbedr or Oban), with a hexagonal start pattern
 
 
-## Original branch docs (below this title)
+## Original project docs (below this title)
 
-This work was branched from (https://github.com/arthurrichards77/ardupilot_sitl_docker) and the original instructions are below. This branch has been optimised specifically for multi-agent simulation, hence some of the original features might now be broken. It is recomended that the ```docker-compose.gateway.udp.yml``` always be used to start the containers.
+This project began as a fork of [ardupilot_sitl_docker](https://github.com/arthurrichards77/ardupilot_sitl_docker) by Arthur Richards, and some of the original instructions are below. It has since been optimised specifically for multi-agent simulation, hence some of the original features might now be broken. Use ```docker-compose.gateway.yml``` or ```docker-compose.gateway_fast.yml``` to start the containers.
 
 
 
@@ -100,7 +127,9 @@ This work was branched from (https://github.com/arthurrichards77/ardupilot_sitl_
 The default command of the container runs a [launch script] which employs environment variables to enable customization.  The full list of these is below, including their default settings. Of course, everything can be customized by overriding the command via Docker.
 
 * SYSID : the target system ID, i.e. ```--sysid``` of the drone in the range 1-255 : default is the last number of the IP address
-* STARTPOSE : the ```--home``` location for the drone in format lat,lon,alt,yaw 
+* STARTPOSE : the ```--home``` location for the drone in format lat,lon,alt,yaw. Overrides SITE
+* SITE : a start site name from ```app/sites.txt```, or a custom centre as lat,lon,alt,heading : default is ```hough_end```
+* SPACING : distance between vehicles in metres : default is 5
 * SITL_EXE : the executable filename from Ardupilot's ```/build/sitl/bin``` folder : default is ```arducopter```
 * SITL_OPTS : options for SITL besides ```--home``` and ```-sysid```: default is ```--model=quad --defaults=/home/pilot/ardupilot/Tools/autotest/default_params/copter.parm```
 
@@ -109,3 +138,7 @@ NOTE: The copter.parm, plane.parm, and quadplane.parm vehicle configuration sett
 ## Similar Work
 
 (https://hub.docker.com/r/edrdo/ardupilot-sitl-docker) was the inspiration for this work. See also (https://hub.docker.com/r/radarku/ardupilot-sitl) and many more found by searching on Docker hub.
+
+## License
+
+Released under the [GNU General Public License v3.0](LICENSE).

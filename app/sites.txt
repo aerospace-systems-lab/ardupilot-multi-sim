@@ -1,0 +1,5 @@
+#Named start sites, chosen at launch with the SITE environment variable.
+#name lat,lon,alt(m AMSL, approximate),heading(deg)
+hough_end 53.436225,-2.250170,30,0
+llanbedr 52.817075,-4.125563,5,0
+oban 56.461868,-5.402679,5,0

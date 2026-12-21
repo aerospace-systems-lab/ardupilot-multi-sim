@@ -22,6 +22,8 @@ services:
   copter:
     image: ardupilot-sitl-docker
     environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
       - SITL_EXE=arducopter
       - SITL_OPTS=--model quad --defaults=/home/pilot/app/copter.parm
     #entrypoint: /bin/sh
@@ -39,6 +41,8 @@ services:
   plane:
     image: ardupilot-sitl-docker
     environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
       - SITL_EXE=arduplane
       - SITL_OPTS=--model plane --defaults=/home/pilot/app/plane.parm
     depends_on:
@@ -54,6 +58,8 @@ services:
   quadp:
     image: ardupilot-sitl-docker
     environment:
+      - SITE=${SITE:-hough_end}
+      - SPACING=${SPACING:-5}
       - SITL_EXE=arduplane
       - SITL_OPTS=--model quadplane --defaults=/home/pilot/app/quadplane.parm
     depends_on:

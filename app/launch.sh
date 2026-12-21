@@ -24,8 +24,9 @@ echo "LAUNCH.SH: System ID will be $SYSID"
 
 if [ -z "$STARTPOSE" ]
 then
-  echo "LAUNCH.SH: taking STARTPOSE from starts.txt file"
-  STARTPOSE=$(tail -n +$SYSID /home/pilot/app/starts_llanbedr.txt | head -n 1)
+  SITE=${SITE:-hough_end}
+  echo "LAUNCH.SH: working out STARTPOSE for site $SITE"
+  STARTPOSE=$(bash /home/pilot/app/start_pose.sh "$SITE" "$SYSID" "${SPACING:-5}") || exit 1
 fi
 echo "LAUNCH.SH: Start location will be $STARTPOSE"
 
