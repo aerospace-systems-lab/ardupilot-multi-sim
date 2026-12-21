@@ -128,7 +128,7 @@ The ArduPilot version is deliberately not fixed. Each fresh build downloads the 
 To use a fixed version instead, pick a tag from the [ArduPilot tags page](https://github.com/ArduPilot/ardupilot/tags) and add it to the `git clone` line in the `Dockerfile`, e.g. `git clone --branch <tag> ...`, then rebuild.
 
 ### Keeping the vehicle parameters up to date
-The `.parm` files in the `app` folder are copies of ArduPilot's own simulator defaults. ArduPilot sometimes changes or renames parameters, and any names it no longer recognises are ignored, so your settings can stop working without an obvious error. Each fresh build uses the latest ArduPilot code, so check these files from time to time, especially if a vehicle flies differently after a rebuild.
+The `.parm` files in the `app` folder are copies of ArduPilot's own simulator defaults, with a few changes listed below. ArduPilot sometimes changes or renames parameters, and any names it no longer recognises are ignored, so your settings can stop working without an obvious error. Each fresh build uses the latest ArduPilot code, so check these files from time to time, especially if a vehicle flies differently after a rebuild.
 
 They last matched ArduPilot on 21/12/2026 (commit [`bcc7aaf`](https://github.com/ArduPilot/ardupilot/tree/bcc7aaf5cfd0d6fdeaaf50c4e1eaa977751269c2/Tools/autotest)). To update them, copy the contents of the latest versions below, add back any changes of your own, then rebuild the image:
 
@@ -140,6 +140,14 @@ They last matched ArduPilot on 21/12/2026 (commit [`bcc7aaf`](https://github.com
 | `rover.parm` | [default_params/rover.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/rover.parm) |
 | `motorboat.parm` | [default_params/motorboat.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/motorboat.parm) |
 | `sub.parm` | [default_params/sub-6dof.parm](https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/sub-6dof.parm) |
+
+**Changes from the ArduPilot defaults:** these are deliberate, so add them back whenever you update the files.
+
+| File | Setting | Default | Reason |
+|---|---|---|---|
+| `quadplane.parm` | `Q_GUIDED_MODE 1` | 0 | In Guided mode, the quadplane hovers when it reaches the target instead of circling it. It may still fly there as a plane if the target is far away. |
+| `quadplane.parm` | `WP_LOITER_RAD 100` | 60 | 100m is a more realistic minimum turn radius for most aircraft. |
+| `plane.parm` | `WP_LOITER_RAD 100` | 80 | As above. |
 
 If you use a fixed version of ArduPilot (see above), take the files from that same version instead of `master`.
 

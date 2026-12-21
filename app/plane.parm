@@ -48,7 +48,8 @@ FLTMODE4        5
 FLTMODE5        2
 FLTMODE6        0
 FLTMODE_CH      8
-WP_LOITER_RAD   80
+# Local change, ArduPilot uses 80 (see the README)
+WP_LOITER_RAD   100
 WP_RADIUS       50
 RLL2SRV_RMAX     90
 RLL2SRV_TCONST   0.250000
