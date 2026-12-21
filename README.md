@@ -82,15 +82,23 @@ All of the individual MAVLink streams are combined into a single IP based stream
 
 This allows a GCS application (such as MissionPlanner) to connect in parallel to an experimental control script (such as pymavlink, MAVSDK, etc). 
 
-Here is an example of Mission Planner connected to 18 agents (6 copters, 6 planes and 6 quadplanes) at Hough End:
+### Examples in Mission Planner
+
+Once the vehicles are running, wait about a minute, then in Mission Planner select TCP, click Connect, and enter `127.0.0.1` and port `14555`. Both examples below use the default start site, Hough End.
+
+**A swarm of 18:** 6 copters, 6 planes and 6 quadplanes.
 
 ![Mission Planner showing 18 vehicles in a hexagonal pattern at Hough End](mission_planner_18_sitl.png)
 
-To recreate it in PowerShell:
+```docker compose -f docker-compose.gateway.yml up --scale copter=6 --scale plane=6 --scale quadp=6 --scale rover=0 --scale boat=0 --scale sub=0```
 
-```$env:SITE="hough_end"; docker compose -f docker-compose.gateway.yml up --scale copter=6 --scale plane=6 --scale quadp=6 --scale rover=0 --scale boat=0 --scale sub=0```
+**One of each vehicle:** a copter, plane, quadplane, rover, boat and sub. The plane and quadplane share the same aeroplane icon.
 
-Wait about a minute, then in Mission Planner select TCP, click Connect, and enter `127.0.0.1` and port `14555`.
+![Mission Planner showing one of each vehicle type at Hough End](mission_planner_all_sitl.png)
+
+```docker compose -f docker-compose.gateway.yml up --scale copter=1 --scale plane=1 --scale quadp=1 --scale rover=1 --scale boat=1 --scale sub=1```
+
+### Flying and stopping
 
 Don't forget to first ARM the vehicle, then issue a TAKEOFF command before the automatic disarm timeout (~10 seconds). You can fly the drones around by hand, using Guided mode. Use the drop-down box at the top right to choose which drone you're talking to. 
 
